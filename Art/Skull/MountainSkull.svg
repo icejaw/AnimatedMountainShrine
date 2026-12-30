@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="960" viewBox="0 0 480 320">
+  <title>Mountain Clench — horned lightning glyph</title>
+  <desc>Layered, transparent effect based on the two illuminated frames of the supplied shrine animation. Open horn curls with tapered ends. Tint the corona and core independently.</desc>
+  <defs>
+    <path id="crown" d="M163 86 185 72 193 60 211 50 220 40 238 39 244 34 255 40 268 41 285 58 298 63 316 82"/>
+    <path id="horn-left" stroke-linecap="butt" d="M163 86 152 77 132 51 113 42 98 56 87 76 69 83 62 99 40 111 55 122 62 141 78 149 85 162 M149 164 151 145 134 131 121 115 108 119 102 130"/>
+    <path id="horn-right" stroke-linecap="butt" d="M316 82 329 76 346 55 359 50 377 34 386 55 396 66 401 79 420 89 439 105 422 116 416 139 404 146 397 159 M331 164 329 146 341 133 351 115 365 117 375 128"/>
+    <path id="cheek-left" d="M149 164 153 187 168 197 172 213 188 227 200 248 214 259 224 257"/>
+    <path id="cheek-right" d="M331 164 325 183 314 190 304 212 284 231 277 246 264 259 255 256"/>
+    <path id="nose" d="M224 257 230 276 239 284 250 274 255 256"/>
+    <path id="nasal" d="M222 257 222 240 229 233 M255 257 254 243 249 241"/>
+    <path id="eye-left" d="M175 150 190 156 207 177 216 183 219 199 202 195 186 179 180 164Z"/>
+    <path id="eye-right" d="M304 149 300 165 292 177 278 194 260 200 264 184 279 170 291 156Z"/>
+    <g id="bones">
+      <use xlink:href="#crown"/><use xlink:href="#horn-left"/><use xlink:href="#horn-right"/>
+      <use xlink:href="#cheek-left"/><use xlink:href="#cheek-right"/><use xlink:href="#nose"/>
+    </g>
+    <g id="eyes"><use xlink:href="#eye-left"/><use xlink:href="#eye-right"/></g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3" fill="none">
+    <g id="corona" stroke="#ed1440">
+      <use xlink:href="#bones" stroke-width="22"/>
+      <path id="rim-tips" fill="#ed1440" stroke="none" d="M72.865 162.665 77.039 170.417 117.000 177.000 92.961 153.583 92.235 152.235Z M389.765 149.235 389.039 150.583 365.000 174.000 404.961 167.417 409.135 159.665Z M94.443 120.883 89.042 130.784 117.000 151.000 114.958 129.216 113.757 131.417Z M363.361 131.549 360.889 128.830 360.000 149.000 389.111 127.170 379.639 116.751Z"/>
+      <use xlink:href="#nasal" stroke-width="10"/>
+      <use xlink:href="#eyes" stroke-width="10" fill="#ed1440"/>
+    </g>
+    <g id="core" stroke="#fff4e9">
+      <use xlink:href="#bones" stroke-width="11"/>
+      <path id="ivory-tips" fill="#fff4e9" stroke="none" d="M77.707 160.058 81.019 166.208 107.945 172.756 88.981 157.792 87.393 154.842Z M394.607 151.842 393.019 154.792 374.055 169.756 400.981 163.208 404.293 157.058Z M99.272 123.516 95.521 130.392 111.188 142.863 108.479 129.608 108.928 128.784Z M367.430 127.850 367.944 128.415 365.812 140.863 382.056 127.585 375.570 120.450Z"/>
+      <use xlink:href="#nasal" stroke-width="4"/>
+      <use xlink:href="#eyes" stroke="none" fill="#fff4e9"/>
+    </g>
+  </g>
+</svg>

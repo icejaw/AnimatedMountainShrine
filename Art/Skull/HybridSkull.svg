@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="960" viewBox="0 0 480 320">
+  <title>Mountain Clench — Monsoon hybrid</title>
+  <desc>Angular ram skull with swept, open horns. The corona and core can be tinted independently.</desc>
+  <defs>
+    <path id="horn-rim" d="M183 59 144 27 106 32 70 59 60 84 40 109 46 153 68 198 105 229 144 234 138 193 112 171 118 201 95 178 83 143 97 110 126 96 146 113 171 86Z"/>
+    <path id="horn-light" d="M176 61 146 36 134 59 130 91 146 105 165 82Z M139 35 108 39 75 63 66 87 47 111 52 151 73 194 108 223 136 227 132 196 121 187 127 217 90 182 76 143 92 105 124 89 128 57Z"/>
+    <path id="crown" d="M144 110 151 87 184 57 212 39 240 34 268 39 296 57 329 87 336 110"/>
+    <path id="cheek" d="M144 110 142 142 154 168 184 193 192 217 209 231 214 261 229 278"/>
+    <path id="muzzle" d="M229 278 240 282 251 278"/>
+    <path id="nostril" d="M223 271 228 257 224 236"/>
+    <circle id="forehead" cx="240" cy="89" r="21"/>
+    <path id="eye" d="M189 127 207 135 220 151 224 171 205 162 192 146Z"/>
+    <path id="outer-eye" d="M164 116 173 122 173 134 166 130Z"/>
+    <g id="face">
+      <use xlink:href="#crown"/><use xlink:href="#cheek"/><use xlink:href="#cheek" transform="translate(480) scale(-1 1)"/>
+      <use xlink:href="#muzzle"/>
+    </g>
+    <g id="nostrils"><use xlink:href="#nostril"/><use xlink:href="#nostril" transform="translate(480) scale(-1 1)"/></g>
+    <g id="eyes">
+      <use xlink:href="#eye"/><use xlink:href="#eye" transform="translate(480) scale(-1 1)"/>
+      <use xlink:href="#outer-eye"/><use xlink:href="#outer-eye" transform="translate(480) scale(-1 1)"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3" fill="none">
+    <g id="corona" color="#ed1440" stroke="currentColor">
+      <g fill="currentColor" stroke="none"><use xlink:href="#horn-rim"/><use xlink:href="#horn-rim" transform="translate(480) scale(-1 1)"/></g>
+      <use xlink:href="#face" stroke-width="22"/>
+      <use xlink:href="#nostrils" stroke-width="13"/>
+      <use xlink:href="#forehead" stroke-width="18"/>
+      <use xlink:href="#eyes" stroke-width="9" fill="currentColor"/>
+    </g>
+    <g id="core" color="#fff4e9" stroke="currentColor">
+      <g fill="currentColor" stroke="none"><use xlink:href="#horn-light"/><use xlink:href="#horn-light" transform="translate(480) scale(-1 1)"/></g>
+      <use xlink:href="#face" stroke-width="11"/>
+      <use xlink:href="#nostrils" stroke-width="6"/>
+      <use xlink:href="#forehead" stroke-width="9"/>
+      <use xlink:href="#eyes" stroke="none" fill="currentColor"/>
+    </g>
+  </g>
+</svg>

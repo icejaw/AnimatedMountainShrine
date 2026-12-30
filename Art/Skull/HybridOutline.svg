@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="960" viewBox="0 0 480 320">
+  <title>Mountain Clench — Monsoon outline</title>
+  <desc>A continuous horn and muzzle silhouette, two fine jaw lines and two slanted eyes. The red rim and ivory core share paths and can fade independently.</desc>
+  <defs>
+    <path id="outline" d="M240 274 225 274 213 272 201 256 194 216 184 196 163 175 151 153 150 118 122 101 107 119 103 128 103 155 115 174 125 204 89 191 61 161 43 119 70 92 79 67 115 39 141 35 176 72 212 42 240 35 268 42 304 72 339 35 365 39 401 67 410 92 437 119 419 161 391 191 355 204 365 174 377 155 377 128 373 119 358 101 330 118 329 153 317 175 296 196 286 216 279 256 267 272 255 274Z"/>
+    <path id="jaw" d="M225 274 222 233 224 221 M255 274 258 233 256 221"/>
+    <path id="eyes" d="M179 126 199 138 216 156 221 174 203 167 186 148Z M301 126 281 138 264 156 259 174 277 167 294 148Z"/>
+  </defs>
+  <g fill="none" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="3">
+    <g id="corona" color="#ed1440" stroke="currentColor">
+      <use xlink:href="#outline" stroke-width="20"/>
+      <use xlink:href="#jaw" stroke-width="9.2"/>
+      <use xlink:href="#eyes" stroke-width="9" fill="currentColor"/>
+    </g>
+    <g id="core" color="#fff4e9" stroke="currentColor">
+      <use xlink:href="#outline" stroke-width="10"/>
+      <use xlink:href="#jaw" stroke-width="4.6"/>
+      <use xlink:href="#eyes" stroke="none" fill="currentColor"/>
+    </g>
+  </g>
+</svg>

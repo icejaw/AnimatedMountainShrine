@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="960" viewBox="0 0 480 320">
+  <title>Mountain Clench — horned lightning glyph</title>
+  <desc>Layered, transparent effect based on the two illuminated frames of the supplied shrine animation. Monsoon variation with curled horns. Tint the corona and core independently.</desc>
+  <defs>
+    <path id="crown" d="M173 55 193 41 221 31 257 31 283 39 307 55"/>
+    <path id="horn-left" d="M173 55 147 37 117 31 85 40 60 63 45 91 41 118 52 142 72 156 94 160 108 151 100 135 98 117 108 100 123 98 139 107 149 121"/>
+    <path id="horn-right" d="M307 55 335 36 363 30 394 39 422 66 436 94 439 119 429 140 410 155 388 159 373 151 381 135 382 115 372 100 357 97 341 107 331 121"/>
+    <path id="cheek-left" d="M149 121 153 162 162 181 183 202 193 222 201 265 213 280"/>
+    <path id="cheek-right" d="M331 121 328 161 318 181 297 203 288 221 279 265 267 280"/>
+    <path id="nose" d="M213 280 240 285 267 280"/>
+    <path id="nasal" d="M226 278 222 240 224 228 M254 278 258 240 256 228"/>
+    <path id="eye-left" d="M176 126 197 137 216 155 225 178 202 166 185 148Z"/>
+    <path id="eye-right" d="M304 126 283 137 264 155 255 178 278 166 295 148Z"/>
+    <g id="bones">
+      <use xlink:href="#crown"/><use xlink:href="#horn-left"/><use xlink:href="#horn-right"/>
+      <use xlink:href="#cheek-left"/><use xlink:href="#cheek-right"/><use xlink:href="#nose"/>
+    </g>
+    <g id="eyes"><path id="forehead" d="M240 72 249 96 251 115 240 131 229 115 231 96Z"/><use xlink:href="#eye-left"/><use xlink:href="#eye-right"/></g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3" fill="none">
+    <g id="corona" stroke="#ed1440">
+      <use xlink:href="#bones" stroke-width="22"/>
+      <use xlink:href="#nasal" stroke-width="10"/>
+      <use xlink:href="#eyes" stroke-width="10" fill="#ed1440"/>
+    </g>
+    <g id="core" stroke="#fff4e9">
+      <use xlink:href="#bones" stroke-width="11"/>
+      <use xlink:href="#nasal" stroke-width="4"/>
+      <use xlink:href="#eyes" stroke="none" fill="#fff4e9"/>
+    </g>
+  </g>
+</svg>

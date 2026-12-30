@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="960" viewBox="0 0 480 320">
+  <title>Mountain Clench — RoR2 Monsoon</title>
+  <desc>Open swept horns, forehead ring and short muzzle. The two color layers can be animated independently.</desc>
+  <defs>
+    <path id="horn" d="M208 40 Q175 24 144 40 Q110 49 96 86 Q70 155 109 236 Q127 273 162 290 Q137 263 129 218 Q115 151 131 108 Q136 94 149 91 Z"/>
+    <path id="horn-core" d="M201 41 Q175 30 146 45 Q114 55 101 88 Q77 155 114 233 Q125 256 152 281 Q131 252 124 219 Q109 151 126 106 Q132 89 149 85 Z"/>
+    <path id="brow" d="M147 93 160 76 191 52 Q208 36 228 38 L240 39 252 38 Q272 36 289 52 L320 76 333 93"/>
+    <path id="cheek" d="M147 93 144 116 Q146 148 181 174 L202 187 205 201"/>
+    <path id="jaw" d="M205 201 Q205 213 214 217 L220 234 Q240 246 260 234 L266 217 Q275 213 275 201"/>
+    <path id="nostril" d="M211 214 C230 209 227 187 211 191 L203 196"/>
+    <circle id="ring" cx="240" cy="83" r="21"/>
+    <path id="eye" d="M181 119 Q206 117 209 151 Q181 146 181 119Z"/>
+    <path id="outer-eye" d="M162 119 Q171 115 169 128 Q161 133 162 119Z"/>
+    <g id="face">
+      <use xlink:href="#brow"/><use xlink:href="#cheek"/><use xlink:href="#cheek" transform="translate(480) scale(-1 1)"/>
+      <use xlink:href="#jaw"/>
+    </g>
+    <g id="marks"><use xlink:href="#nostril"/><use xlink:href="#nostril" transform="translate(480) scale(-1 1)"/></g>
+    <g id="eyes">
+      <use xlink:href="#eye"/><use xlink:href="#eye" transform="translate(480) scale(-1 1)"/>
+      <use xlink:href="#outer-eye"/><use xlink:href="#outer-eye" transform="translate(480) scale(-1 1)"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g id="corona" stroke="#ed1440">
+      <g fill="#ed1440" stroke-width="6"><use xlink:href="#horn"/><use xlink:href="#horn" transform="translate(480) scale(-1 1)"/></g>
+      <use xlink:href="#face" stroke-width="21"/>
+      <use xlink:href="#marks" stroke-width="12"/>
+      <use xlink:href="#ring" stroke-width="17"/>
+      <use xlink:href="#eyes" stroke-width="8" fill="#ed1440"/>
+    </g>
+    <g id="core" stroke="#fff4e9">
+      <g fill="#fff4e9" stroke="none"><use xlink:href="#horn-core"/><use xlink:href="#horn-core" transform="translate(480) scale(-1 1)"/></g>
+      <path id="horn-ridges" d="M149 87 Q150 52 169 35 M331 87 Q330 52 311 35" stroke="#ed1440" stroke-width="5"/>
+      <use xlink:href="#face" stroke-width="10"/>
+      <use xlink:href="#marks" stroke-width="5"/>
+      <use xlink:href="#ring" stroke-width="8"/>
+      <use xlink:href="#eyes" stroke="none" fill="#fff4e9"/>
+    </g>
+  </g>
+</svg>
