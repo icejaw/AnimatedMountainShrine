@@ -1,4 +1,4 @@
-# MountainClench
+# Animated Mountain Shrine
 
 Adds a stone pedestal, a clenching hand and a lightning effect to Risk of Rain 2’s Shrine of the Mountain. The pedestal is visible before activation. The hand sits on a slightly raised square with an outward bevel. On sandy and snowy stages the buildup in the palm moves with the wrist, while a low drift follows the terrain around the foot of the pedestal. On both variants, a broad spill rounds the front lip of the slab and a narrower one crosses the back. Both fan out at ground level. The slab retains its chipped corner and a few nicks along the edges. The stone has a mottled grain, lighter worn edges and darker patches near the ground. The walls run straight down from the slab, with one broad recess between the corner supports on each side.
 
@@ -18,13 +18,13 @@ The effect runs locally on each client with the mod installed. It adds no attack
 
 ## Try the prototype
 
-Put `dist/MountainClench.dll` in the active profile's `BepInEx/plugins` folder and restart the game. Requires BepInEx 5 with HarmonyX. The DLL includes both pedestal textures. Remove it to uninstall.
+Put `bin/Release/netstandard2.1/AnimatedMountainShrine.dll` in the active profile's `BepInEx/plugins` folder and restart the game. Requires BepInEx 5 with HarmonyX. The DLL includes both pedestal textures. Remove it to uninstall.
 
 Check for three small twitches, a pause and a fast snap. The red glow should last until the skull breaks apart, without a red outline on the shrine. Move around the fist and check that the skull faces the camera, both arcs start on the hand and the effect clears. Check the pedestal on standard, sandy and snowy Mountain shrines, including on slopes. View the footing from downhill and check for gaps under the drift and both spills. Compare with a level spawn on the same stage. Watch the coating during the dip and check that the upper layer stays on the raised square and the lower drift stays on the ground. Check that the front and rear spills stay attached during the dip, match the local sand or snow, and are absent on uncoated shrines. Aim at the shrine and verify the gold outline includes the pedestal and disappears with the hand highlight. Activate it and verify that only the used shrine closes. The floating symbol should keep its original spacing above the hand. The collision box, sounds, effects and purchase behavior should stay vanilla. For a multiplayer test, check the animation on both the host and a joining client that already has the mod installed before activation. A client joining after activation can miss the clench.
 
 ## Build
 
-Run `dotnet build -c Release` in this directory. The output is `bin/Release/netstandard2.1/MountainClench.dll`. Set `ROR2_MANAGED_DIR` to the game's `Risk of Rain 2_Data/Managed` folder if the default Linux Steam path differs.
+Run `dotnet build -c Release` in this directory. The output is `bin/Release/netstandard2.1/AnimatedMountainShrine.dll`. Set `ROR2_MANAGED_DIR` to the game's `Risk of Rain 2_Data/Managed` folder if the default Linux Steam path differs.
 
 The source includes the finished maps in `Textures/`. To change the stone pattern, edit `tools/bake_stone.py`, run `python3 tools/bake_stone.py` with NumPy and Pillow available, then rebuild the DLL. The normal build uses the existing PNGs and requires no Python installation.
 
@@ -49,7 +49,7 @@ Ranges are inclusive and specific to the inspected game build. Recheck the range
 
 ## Activation and highlighting
 
-The solo or host purchase event (`onDetailedPurchaseServer`) runs after the shrine adds its stack. The mod also checks for the floating symbol disappearing or the shrine becoming unpingable, so clients can respond without running the host event. Each shrine closes once. Look for `[MountainClench]` in the profile’s `BepInEx/LogOutput.log` to see readiness, the trigger that started the clench and completion.
+The solo or host purchase event (`onDetailedPurchaseServer`) runs after the shrine adds its stack. The mod also checks for the floating symbol disappearing or the shrine becoming unpingable, so clients can respond without running the host event. Each shrine closes once. Look for `[AnimatedMountainShrine]` in the profile’s `BepInEx/LogOutput.log` to see readiness, the trigger that started the clench and completion.
 
 When the game submits the hand to `OutlineHighlight.AddHighlight`, the mod submits its pedestal in the same color. This preserves the original targeting and proximity checks.
 

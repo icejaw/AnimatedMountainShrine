@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MountainClench;
+namespace AnimatedMountainShrine;
 
 // The shrine's model space has Z up. Ground is at about Z = 0.32.
 internal sealed class Pedestal
@@ -58,7 +58,7 @@ internal sealed class Pedestal
     internal Mesh CreateMesh()
     {
         Build();
-        var mesh = new Mesh { name = "MountainClench Pedestal" };
+        var mesh = new Mesh { name = "AnimatedMountainShrine Pedestal" };
         mesh.SetVertices(vertices);
         mesh.SetUVs(0, uv);
         // Red selects the stone layer on shrines with a sand or snow splat map.

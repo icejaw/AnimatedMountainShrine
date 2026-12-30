@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace MountainClench;
+namespace AnimatedMountainShrine;
 
 // Cross-sections from the wrist over the lip and into the ground drift.
 // Inset and drop tuck each shoulder into the stone. Skew shifts the crest.

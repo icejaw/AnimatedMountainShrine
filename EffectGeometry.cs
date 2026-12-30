@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MountainClench;
+namespace AnimatedMountainShrine;
 
 // Camera-facing strokes are measured in model units, independent of resolution.
 // Keep the animated geometry separate from the gameplay mesh and collider.

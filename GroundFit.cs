@@ -2,7 +2,7 @@ using System;
 using RoR2;
 using UnityEngine;
 
-namespace MountainClench;
+namespace AnimatedMountainShrine;
 
 // Only the stationary sand or snow child needs a terrain fit. Sample once
 // after placement, including when ModelLocator has detached the model.
@@ -28,17 +28,17 @@ internal sealed class GroundFit : MonoBehaviour
 
             // Leave the cached flat mesh alone, even for another shrine nearby.
             fitted = Instantiate(filter.sharedMesh);
-            fitted.name = "MountainClench Fitted Drift";
+            fitted.name = "AnimatedMountainShrine Fitted Drift";
             fitted.vertices = points;
             fitted.RecalculateNormals();
             fitted.RecalculateTangents();
             fitted.RecalculateBounds();
             filter.sharedMesh = fitted;
-            Debug.Log($"[MountainClench] Fitted drift at {transform.position}, maximum drop {adjustment:F2} model units.");
+            Debug.Log($"[AnimatedMountainShrine] Fitted drift at {transform.position}, maximum drop {adjustment:F2} model units.");
         }
         catch (Exception ex)
         {
-            Debug.LogWarning($"[MountainClench] Keeping the default drift. {ex}");
+            Debug.LogWarning($"[AnimatedMountainShrine] Keeping the default drift. {ex}");
         }
     }
 

@@ -1,7 +1,7 @@
 {
-  "name": "MountainClench",
+  "name": "AnimatedMountainShrine",
   "version_number": "0.2.31",
-  "website_url": "https://github.com/icejaw/MountainClench",
+  "website_url": "https://github.com/icejaw/AnimatedMountainShrine",
   "description": "Adds a weathered stone base to the Shrine of the Mountain. On activation, the hand clenches and red lightning traces a horned skull.",
   "dependencies": [
     "bbepis-BepInExPack-5.4.2122"

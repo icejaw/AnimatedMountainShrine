@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using UnityEngine;
 
-namespace MountainClench;
+namespace AnimatedMountainShrine;
 
 internal static class StoneTexture
 {
@@ -38,13 +38,13 @@ internal static class StoneTexture
 
     private static Texture2D Load(string file, bool linear)
     {
-        using var stream = typeof(StoneTexture).Assembly.GetManifestResourceStream("MountainClench." + file)
+        using var stream = typeof(StoneTexture).Assembly.GetManifestResourceStream("AnimatedMountainShrine." + file)
             ?? throw new InvalidOperationException($"Missing embedded texture {file}");
         using var bytes = new MemoryStream();
         stream.CopyTo(bytes);
         var texture = new Texture2D(2, 2, TextureFormat.RGBA32, true, linear)
         {
-            name = "MountainClench " + file,
+            name = "AnimatedMountainShrine " + file,
             wrapMode = TextureWrapMode.Clamp,
             filterMode = FilterMode.Trilinear
         };

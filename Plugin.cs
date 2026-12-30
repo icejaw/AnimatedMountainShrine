@@ -7,9 +7,9 @@ using HarmonyLib;
 using RoR2;
 using UnityEngine;
 
-namespace MountainClench;
+namespace AnimatedMountainShrine;
 
-[BepInPlugin(Id, "MountainClench", "0.2.31")]
+[BepInPlugin(Id, "Animated Mountain Shrine", "0.2.31")]
 [BepInProcess("Risk of Rain 2.exe")]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -70,7 +70,7 @@ public sealed class Plugin : BaseUnityPlugin
     {
         yield return null;
         if (!boss || boss.GetComponent<Clench>()) yield break;
-        Debug.Log($"[MountainClench] Checking late placement of {boss.name} {boss.GetInstanceID()}.");
+        Debug.Log($"[AnimatedMountainShrine] Checking late placement of {boss.name} {boss.GetInstanceID()}.");
         AddPedestal(boss);
     }
 
@@ -112,7 +112,7 @@ public sealed class Plugin : BaseUnityPlugin
         var mesh = filter ? filter!.sharedMesh : null;
         string reason = mesh ? $"{mesh!.name}, vertices={mesh.vertexCount}, readable={mesh.isReadable}"
                              : "missing hand mesh";
-        Debug.LogWarning($"[MountainClench] Skipping {shrine.name} {shrine.GetInstanceID()}: {reason}.");
+        Debug.LogWarning($"[AnimatedMountainShrine] Skipping {shrine.name} {shrine.GetInstanceID()}: {reason}.");
         return null;
     }
 
@@ -124,17 +124,17 @@ public sealed class Plugin : BaseUnityPlugin
             var filter = FindHand(__instance);
             if (!filter) return;
             var model = filter!.transform;
-            if (model.Find("MountainClench Pedestal")) return;
+            if (model.Find("AnimatedMountainShrine Pedestal")) return;
             var source = model.GetComponent<MeshRenderer>();
             if (!source || !source.sharedMaterial)
             {
-                Debug.LogWarning($"[MountainClench] Missing hand renderer or material on {__instance.name}.");
+                Debug.LogWarning($"[AnimatedMountainShrine] Missing hand renderer or material on {__instance.name}.");
                 return;
             }
 
             if (!pedestal) pedestal = new Pedestal().CreateMesh();
             var weathering = StoneTexture.Properties(source.sharedMaterial);
-            var child = new GameObject("MountainClench Pedestal") { layer = model.gameObject.layer };
+            var child = new GameObject("AnimatedMountainShrine Pedestal") { layer = model.gameObject.layer };
             child.transform.SetParent(model, false);
             child.AddComponent<MeshFilter>().sharedMesh = pedestal;
             var renderer = child.AddComponent<MeshRenderer>();
@@ -142,7 +142,7 @@ public sealed class Plugin : BaseUnityPlugin
             renderer.SetPropertyBlock(weathering);
             Transform? cover = null;
             try { cover = FitCover(model); }
-            catch (Exception ex) { Debug.LogWarning($"[MountainClench] Could not fit sand or snow. {ex}"); }
+            catch (Exception ex) { Debug.LogWarning($"[AnimatedMountainShrine] Could not fit sand or snow. {ex}"); }
             var clench = __instance.gameObject.AddComponent<Clench>();
             clench.Prepare(__instance, filter, source, renderer, cover);
 
@@ -152,7 +152,7 @@ public sealed class Plugin : BaseUnityPlugin
         }
         catch (Exception ex)
         {
-            Debug.LogWarning($"[MountainClench] Could not add the pedestal. {ex}");
+            Debug.LogWarning($"[AnimatedMountainShrine] Could not add the pedestal. {ex}");
         }
     }
 
@@ -191,7 +191,7 @@ public sealed class Plugin : BaseUnityPlugin
         for (int i = 0; i < points.Length; i++)
             points[i] = fit(points[i] + offset);
         var layer = Instantiate(source);
-        layer.name = "MountainClench " + name;
+        layer.name = "AnimatedMountainShrine " + name;
         layer.vertices = points;
         if (spill) SandSpill.Append(layer);
         layer.RecalculateNormals();
@@ -244,7 +244,7 @@ internal sealed class Clench : MonoBehaviour
         identity = boss.GetComponent<NetworkIdentity>();
         wasPingable = identity && identity.isPingable;
         hadSymbol = SymbolVisible;
-        Debug.Log($"[MountainClench] Ready {boss.GetInstanceID()} ({original.name}), purchase listener={purchase != null}.");
+        Debug.Log($"[AnimatedMountainShrine] Ready {boss.GetInstanceID()} ({original.name}), purchase listener={purchase != null}.");
     }
 
     private bool SymbolVisible => shrine && shrine.symbolTransform && shrine.symbolTransform.gameObject.activeSelf;
@@ -272,14 +272,14 @@ internal sealed class Clench : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogWarning($"[MountainClench] Playing clench without discharge. {ex}");
+                Debug.LogWarning($"[AnimatedMountainShrine] Playing clench without discharge. {ex}");
             }
-            Debug.Log($"[MountainClench] Started clench {shrine.GetInstanceID()} via {trigger}.");
+            Debug.Log($"[AnimatedMountainShrine] Started clench {shrine.GetInstanceID()} via {trigger}.");
         }
         catch (Exception ex)
         {
             enabled = false;
-            Debug.LogError($"[MountainClench] Could not start clench via {trigger}. {ex}");
+            Debug.LogError($"[AnimatedMountainShrine] Could not start clench via {trigger}. {ex}");
         }
     }
 
@@ -307,7 +307,7 @@ internal sealed class Clench : MonoBehaviour
         }
         if (!animated || !filter || filter.sharedMesh != animated)
         {
-            Debug.LogWarning("[MountainClench] Hand mesh changed during clench.");
+            Debug.LogWarning("[AnimatedMountainShrine] Hand mesh changed during clench.");
             enabled = false;
             return;
         }
@@ -326,7 +326,7 @@ internal sealed class Clench : MonoBehaviour
         animated.RecalculateTangents();
         if (elapsed >= HandPose.Duration)
         {
-            Debug.Log($"[MountainClench] Finished clench {shrine.GetInstanceID()}.");
+            Debug.Log($"[AnimatedMountainShrine] Finished clench {shrine.GetInstanceID()}.");
             pose = null!;
             frame = null!;
             displayed = null!;

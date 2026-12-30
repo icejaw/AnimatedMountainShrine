@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace MountainClench;
+namespace AnimatedMountainShrine;
 
 // Each joint carries one rigid cross-section. The palm stays fixed in joint space.
 internal sealed class HandPose

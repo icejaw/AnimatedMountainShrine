@@ -10,7 +10,7 @@
     <GameManagedDir Condition="'$(GameManagedDir)' == ''">$(HOME)/.local/share/Steam/steamapps/common/Risk of Rain 2/Risk of Rain 2_Data/Managed</GameManagedDir>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Textures/*.png" LogicalName="MountainClench.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Textures/*.png" LogicalName="AnimatedMountainShrine.%(Filename)%(Extension)" />
     <PackageReference Include="BepInEx.Core" Version="5.4.21" PrivateAssets="all" />
     <Reference Include="RoR2;UnityEngine;UnityEngine.CoreModule;UnityEngine.PhysicsModule;UnityEngine.ImageConversionModule;com.unity.multiplayer-hlapi.Runtime">
       <HintPath>$(GameManagedDir)/%(Identity).dll</HintPath>

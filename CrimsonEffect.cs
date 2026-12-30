@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
 
-namespace MountainClench;
+namespace AnimatedMountainShrine;
 
 // All vertices share the hand's local space. A single, temporary transparent
 // mesh draws the flash, arcs, sparks and glyph. No networked objects or lights.
@@ -29,7 +29,7 @@ internal sealed class CrimsonEffect : IDisposable
         {
             var shader = Shader.Find("Hidden/Internal-Colored");
             if (!shader || !shader.isSupported) throw new InvalidOperationException("Colored effect shader unavailable.");
-            material = new Material(shader) { name = "MountainClench Crimson", renderQueue = 3001 };
+            material = new Material(shader) { name = "AnimatedMountainShrine Crimson", renderQueue = 3001 };
             material.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha);
             material.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
             material.SetInt("_Cull", (int)CullMode.Off);
@@ -37,9 +37,9 @@ internal sealed class CrimsonEffect : IDisposable
             material.SetInt("_ZTest", (int)CompareFunction.LessEqual);
             // Let the flash sit exactly on the stone without fighting its depth.
             material.SetFloat("_ZBias", -1f);
-            mesh = new Mesh { name = "MountainClench Discharge" };
+            mesh = new Mesh { name = "AnimatedMountainShrine Discharge" };
             mesh.MarkDynamic();
-            root = new GameObject("MountainClench Discharge") { layer = hand.gameObject.layer };
+            root = new GameObject("AnimatedMountainShrine Discharge") { layer = hand.gameObject.layer };
             root.transform.SetParent(hand.transform, false);
             root.AddComponent<MeshFilter>().sharedMesh = mesh;
             var renderer = root.AddComponent<MeshRenderer>();
@@ -75,7 +75,7 @@ internal sealed class CrimsonEffect : IDisposable
         catch (Exception ex)
         {
             Dispose();
-            Debug.LogError($"[MountainClench] Could not draw the discharge. {ex}");
+            Debug.LogError($"[AnimatedMountainShrine] Could not draw the discharge. {ex}");
         }
     }
 
