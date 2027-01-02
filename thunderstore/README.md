@@ -1,13 +1,12 @@
 # Animated Mountain Shrine 0.2.31
 
+> **In testing · 0.2.31** — This pre-release may contain bugs. Use a separate profile and [report issues on GitHub](https://github.com/icejaw/AnimatedMountainShrine/issues) with your mod list and steps to reproduce.
+
 A visual mod for the Shrine of the Mountain in Risk of Rain 2. The hand sits on a raised square on a weathered stone pedestal. On sandy and snowy shrines, the coating in the palm moves with the hand. A wide spill over the front edge and a smaller one at the back connect the slab to the drift below. On activation, the claws twitch three times and snap shut. A brief bright flash lights the shrine, then red lightning rises from the fist and draws a horned skull. The fist glows red until the skull breaks into arcs. The fist dips and tilts forward, then holds its pose as stone chips and red sparks scatter around the base.
 
-## Install with r2modman
+## Installation
 
-1. Open Risk of Rain 2 in r2modman and select a profile. A fresh profile works well for testing.
-2. Install **BepInExPack** by **bbepis** with its dependencies if it is missing. This build was tested with 5.4.2122.
-3. Open **Settings**, find **Import local mod**, and select the intact AnimatedMountainShrine ZIP. If prompted for an author, enter **icejaw**.
-4. Check that AnimatedMountainShrine is enabled and click **Start modded**.
+Install **AnimatedMountainShrine** with r2modman or Thunderstore Mod Manager, accept the dependencies and launch the game modded.
 
 ## Try it
 
